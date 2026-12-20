@@ -43,7 +43,7 @@ public record GiantSequoiaTreeFeature(List<Identifier> sequoiaStructures, int mi
 			Rotation rotation = Rotation.getRandom(random);
 			int i = random.nextInt(sequoiaStructures().size());
 			StructureTemplateManager manager = level.getLevel().getServer().getStructureTemplateManager();
-			StructureTemplate template = manager.getOrCreate(sequoiaStructures().get(i));
+			StructureTemplate template = manager.getOrEmpty(sequoiaStructures().get(i));
 			ChunkPos chunkPos = ChunkPos.containing(blockPos);
 			BoundingBox blockBox = new BoundingBox(
 					chunkPos.getMinBlockX() - 16,

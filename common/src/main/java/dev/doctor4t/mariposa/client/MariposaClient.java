@@ -4,6 +4,7 @@ import dev.doctor4t.mariposa.common.Mariposa;
 import dev.doctor4t.mariposa.common.init.MariposaEntityTypes;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.renderer.entity.BoatRenderer;
@@ -15,10 +16,10 @@ public class MariposaClient implements ClientModInitializer {
 		// Entity types
 		ModelLayerLocation normal = new ModelLayerLocation(Mariposa.id("boat/sequoia"), "main");
 		ModelLayerRegistry.registerModelLayer(normal, BoatModel::createBoatModel);
-		EntityRenderers.register(MariposaEntityTypes.SEQUOIA_BOAT, context -> new BoatRenderer(context, normal));
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MariposaEntityTypes.SEQUOIA_BOAT, context -> new BoatRenderer(context, normal));
 
 		ModelLayerLocation chest = new ModelLayerLocation(Mariposa.id("chest_boat/sequoia"), "main");
 		ModelLayerRegistry.registerModelLayer(chest, BoatModel::createChestBoatModel);
-		EntityRenderers.register(MariposaEntityTypes.SEQUOIA_CHEST_BOAT, context -> new BoatRenderer(context, chest));
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MariposaEntityTypes.SEQUOIA_CHEST_BOAT, context -> new BoatRenderer(context, chest));
 	}
 }

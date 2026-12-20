@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.*;
@@ -22,10 +23,14 @@ public interface MariposaItems {
 	Item SEQUOIA_HANGING_SIGN = register(MariposaBlockItemIds.SEQUOIA_HANGING_SIGN.item(), properties -> new HangingSignItem(MariposaBlocks.SEQUOIA_HANGING_SIGN, MariposaBlocks.SEQUOIA_WALL_HANGING_SIGN, properties), new Item.Properties()
 			.useBlockDescriptionPrefix()
 			.stacksTo(16));
-	Item SEQUOIA_BOAT = register(MariposaItemIds.SEQUOIA_BOAT, properties -> new BoatItem(MariposaEntityTypes.SEQUOIA_BOAT, properties), new Item.Properties()
-			.stacksTo(1));
-	Item SEQUOIA_CHEST_BOAT = register(MariposaItemIds.SEQUOIA_CHEST_BOAT, properties -> new BoatItem(MariposaEntityTypes.SEQUOIA_CHEST_BOAT, properties), new Item.Properties()
-			.stacksTo(1));
+	Item SEQUOIA_BOAT = register(MariposaItemIds.SEQUOIA_BOAT, BoatItem::new, new Item.Properties()
+			.stacksTo(1)
+			.spawns(MariposaEntityTypes.SEQUOIA_BOAT)
+			.dispensed(DispenseBehaviorIds.BOAT));
+	Item SEQUOIA_CHEST_BOAT = register(MariposaItemIds.SEQUOIA_CHEST_BOAT, BoatItem::new, new Item.Properties()
+			.stacksTo(1)
+			.spawns(MariposaEntityTypes.SEQUOIA_CHEST_BOAT)
+			.dispensed(DispenseBehaviorIds.BOAT));
 
 	static Item register(ResourceKey<Item> key, Function<Item.Properties, Item> factory, Item.Properties properties) {
 		Item item = factory.apply(properties.setId(key));

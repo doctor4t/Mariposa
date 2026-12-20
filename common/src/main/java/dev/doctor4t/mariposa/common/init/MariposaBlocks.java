@@ -15,6 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.grower.TreeGrower;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -28,10 +29,9 @@ import static net.minecraft.world.level.block.state.BlockBehaviour.Properties.of
 import static net.minecraft.world.level.block.state.BlockBehaviour.Properties.ofFullCopy;
 
 public interface MariposaBlocks {
-	BlockSetType SEQUOIA_BLOCK_SET_TYPE = BlockSetTypeBuilder.copyOf(BlockSetType.OAK).register(Mariposa.id("sequoia"));
-	WoodType SEQUOIA_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.OAK).register(Mariposa.id("sequoia"), SEQUOIA_BLOCK_SET_TYPE);
+	BlockSetType SEQUOIA_BLOCK_SET_TYPE = BlockSetTypeBuilder.copyOf(BlockSetType.DEFAULT_WOOD).build();
+	WoodType SEQUOIA_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.OAK).build(Mariposa.id("sequoia"), SEQUOIA_BLOCK_SET_TYPE);
 	TreeGrower SEQUOIA_SAPLING_GENERATOR = new TreeGrower(
-			Mariposa.id("sequoia").toString(),
 			WeightedList.of(),
 			WeightedList.of(MariposaFeatures.SEQUOIA),
 			WeightedList.of(),
@@ -43,31 +43,31 @@ public interface MariposaBlocks {
 			.noCollision()
 			.randomTicks()
 			.instabreak()
-			.sound(SoundType.GRASS)
+			.sound(BlockSoundSets.GRASS)
 			.pushReaction(PushReaction.POPPED)
 	);
 	Block POTTED_SEQUOIA_SAPLING = register(MariposaBlockIds.POTTED_SEQUOIA_SAPLING, properties -> new FlowerPotBlock(SEQUOIA_SAPLING, properties), Blocks.flowerPotProperties());
-	Block SEQUOIA_LOG = registerWithItem(MariposaBlockItemIds.SEQUOIA_LOG, RotatedPillarBlock::new, Blocks.logProperties(MapColor.COLOR_RED, MapColor.COLOR_BROWN, SoundType.WOOD));
+	Block SEQUOIA_LOG = registerWithItem(MariposaBlockItemIds.SEQUOIA_LOG, RotatedPillarBlock::new, Blocks.logProperties(MapColor.COLOR_RED, MapColor.COLOR_BROWN, BlockSoundSets.WOOD));
 	Block SEQUOIA_WOOD = registerWithItem(MariposaBlockItemIds.SEQUOIA_WOOD, RotatedPillarBlock::new, of()
 			.mapColor(MapColor.COLOR_RED)
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2)
-			.sound(SoundType.WOOD)
+			.sound(BlockSoundSets.WOOD)
 			.ignitedByLava());
-	Block STRIPPED_SEQUOIA_LOG = registerWithItem(MariposaBlockItemIds.STRIPPED_SEQUOIA_LOG, RotatedPillarBlock::new, Blocks.logProperties(MapColor.COLOR_RED, MapColor.COLOR_RED, SoundType.WOOD));
+	Block STRIPPED_SEQUOIA_LOG = registerWithItem(MariposaBlockItemIds.STRIPPED_SEQUOIA_LOG, RotatedPillarBlock::new, Blocks.logProperties(MapColor.COLOR_RED, MapColor.COLOR_RED, BlockSoundSets.WOOD));
 	Block STRIPPED_SEQUOIA_WOOD = registerWithItem(MariposaBlockItemIds.STRIPPED_SEQUOIA_WOOD, RotatedPillarBlock::new, of()
 			.mapColor(MapColor.COLOR_RED)
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2)
-			.sound(SoundType.WOOD)
+			.sound(BlockSoundSets.WOOD)
 			.ignitedByLava());
-	Block STACKED_SEQUOIA_LOGS = registerWithItem(MariposaBlockItemIds.STACKED_SEQUOIA_LOGS, RotatedPillarBlock::new, Blocks.logProperties(MapColor.COLOR_RED, MapColor.COLOR_BROWN, SoundType.WOOD));
-	Block SEQUOIA_LEAVES = registerWithItem(MariposaBlockItemIds.SEQUOIA_LEAVES, properties -> new SequoiaLeavesBlock(0.01F, properties), Blocks.leavesProperties(SoundType.GRASS));
+	Block STACKED_SEQUOIA_LOGS = registerWithItem(MariposaBlockItemIds.STACKED_SEQUOIA_LOGS, RotatedPillarBlock::new, Blocks.logProperties(MapColor.COLOR_RED, MapColor.COLOR_BROWN, BlockSoundSets.WOOD));
+	Block SEQUOIA_LEAVES = registerWithItem(MariposaBlockItemIds.SEQUOIA_LEAVES, properties -> new SequoiaLeavesBlock(0.01F, properties), Blocks.leavesProperties(BlockSoundSets.GRASS));
 	Block SEQUOIA_PLANKS = registerWithItem(MariposaBlockItemIds.SEQUOIA_PLANKS, Block::new, of()
 			.mapColor(MapColor.COLOR_RED)
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2, 3)
-			.sound(SoundType.WOOD)
+			.sound(BlockSoundSets.WOOD)
 			.ignitedByLava()
 	);
 	Block SEQUOIA_STAIRS = registerWithItem(MariposaBlockItemIds.SEQUOIA_STAIRS, properties -> new StairBlock(SEQUOIA_PLANKS.defaultBlockState(), properties), ofFullCopy(SEQUOIA_PLANKS));
@@ -75,7 +75,7 @@ public interface MariposaBlocks {
 			.mapColor(MapColor.COLOR_RED)
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2, 3)
-			.sound(SoundType.WOOD)
+			.sound(BlockSoundSets.WOOD)
 			.ignitedByLava()
 	);
 	Block SEQUOIA_FENCE = registerWithItem(MariposaBlockItemIds.SEQUOIA_FENCE, FenceBlock::new, of()
@@ -83,7 +83,7 @@ public interface MariposaBlocks {
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2, 3)
 			.ignitedByLava()
-			.sound(SoundType.WOOD)
+			.sound(BlockSoundSets.WOOD)
 	);
 	Block SEQUOIA_FENCE_GATE = registerWithItem(MariposaBlockItemIds.SEQUOIA_FENCE_GATE, properties -> new FenceGateBlock(SEQUOIA_WOOD_TYPE, properties), of()
 			.mapColor(SEQUOIA_PLANKS.defaultMapColor())
@@ -121,7 +121,7 @@ public interface MariposaBlocks {
 	Block SEQUOIA_SHELF = registerWithItem(MariposaBlockItemIds.SEQUOIA_SHELF, ShelfBlock::new, of()
 			.mapColor(SEQUOIA_PLANKS.defaultMapColor())
 			.instrument(NoteBlockInstrument.BASS)
-			.sound(SoundType.SHELF)
+			.sound(BlockSoundSets.SHELF)
 			.strength(2, 3)
 			.ignitedByLava());
 	Block SEQUOIA_SIGN = register(MariposaBlockItemIds.SEQUOIA_SIGN, properties -> new StandingSignBlock(SEQUOIA_WOOD_TYPE, properties), of()
